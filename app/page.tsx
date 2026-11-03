@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 
 import PortfolioChat from "@/components/PortfolioChat";
+import { credentials } from "@/data/anirudh/credentials";
 
 const ETHICLENS_LIVE_URL = "https://ethiclens.ai.studio";
 
@@ -2003,6 +2004,122 @@ export default function Home() {
             Responsible AI
           </span>
         </div>
+        <section
+  id="publications"
+  className="credentials-section"
+>
+  <div className="credentials-container">
+    <div className="credentials-heading">
+      <span className="credentials-eyebrow">
+        RESEARCH & PUBLICATIONS
+      </span>
+      <h2>Published Research</h2>
+      <p>
+        Exploring the intersection of artificial
+        intelligence, human-centered design,
+        and responsible technology.
+      </p>
+    </div>
+
+    <div className="credentials-grid">
+      {credentials.publications.map((paper) => (
+        <article
+          className="credential-card"
+          key={paper.id}
+        >
+          <span className="credential-tag">
+            {paper.type}
+          </span>
+
+          <h3>{paper.title}</h3>
+
+          <p>{paper.description}</p>
+
+          <div className="credential-meta">
+            {paper.publisher} · {paper.year}
+          </div>
+
+          <a
+            href={paper.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="credential-link"
+          >
+            View Publisher / Book
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section
+  id="certifications"
+  className="credentials-section"
+>
+  <div className="credentials-container">
+    <div className="credentials-heading">
+      <span className="credentials-eyebrow">
+        PROFESSIONAL DEVELOPMENT
+      </span>
+      <h2>Certifications</h2>
+      <p>
+        Verified professional learning in AI,
+        research, application development,
+        and responsible AI practices.
+      </p>
+    </div>
+
+    <div className="credentials-grid">
+      {credentials.certifications.map((cert) => (
+        <article
+          className="credential-card"
+          key={cert.id}
+        >
+          <span className="credential-tag">
+            Professional Certificate
+          </span>
+
+          <h3>{cert.title}</h3>
+
+          <div className="credential-meta">
+            {cert.issuer} · {cert.platform} · {cert.date}
+          </div>
+
+          <p>
+            Completed an eight-course program
+            covering practical AI applications,
+            research, data analysis, coding,
+            and deployment.
+          </p>
+
+          <details className="credential-details">
+            <summary>
+              View all {cert.courses.length} courses
+            </summary>
+
+            <ul>
+              {cert.courses.map((course) => (
+                <li key={course}>{course}</li>
+              ))}
+            </ul>
+          </details>
+
+          <a
+            href={cert.verification}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="credential-link"
+          >
+            Verify Certificate
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
       </footer>
       <PortfolioChat />
     </main>

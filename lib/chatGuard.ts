@@ -30,6 +30,12 @@ const portfolioTerms = [
   "experience",
   "background",
   "contact",
+  "certificate",
+"certification",
+"certifications",
+"coursera",
+"google ai",
+"credentials",
 ];
 
 const greetingTerms = [

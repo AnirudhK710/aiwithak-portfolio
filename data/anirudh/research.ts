@@ -68,4 +68,37 @@ His approach considers:
 - When humans should remain responsible for decisions
 - Whether AI-generated output is grounded and reliable
 - How AI systems should be monitored after deployment
+VERIFIED RESEARCH PUBLICATION
+
+Title:
+Ethics and Technology of the Mimetic AI Professor
+
+Year: 2026
+
+Publication:
+Design Thinking and Artificial Intelligence:
+Redefining Pedagogy
+
+Publisher:
+Taylor & Francis
+
+Anirudh Kolanupaka is a co-author of this research.
+
+The paper explores mimetic AI professors
+and proposes an ethical framework addressing:
+
+- Autonomy
+- Dignity
+- Privacy
+- Fairness
+- Equity
+- Social wellbeing
+- Explainability
+- Performance
+
+The research connects technical AI design
+with human-centered educational principles.
+
+Publisher/book DOI:
+https://doi.org/10.1201/9781003785538
 `;

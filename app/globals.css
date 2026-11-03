@@ -2168,3 +2168,133 @@ footer {
     font-size: 31px;
   }
 }
+
+/* Research and Certifications */
+
+.credentials-section {
+  padding: 72px 24px;
+}
+
+.credentials-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.credentials-heading {
+  margin-bottom: 30px;
+}
+
+.credentials-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b9cf4;
+}
+
+.credentials-heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.035em;
+  color: #f5f6fa;
+}
+
+.credentials-heading p {
+  max-width: 650px;
+  color: #a8afbf;
+  line-height: 1.7;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.credential-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(139, 156, 244, 0.12);
+  color: #aebaff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.credential-card h3 {
+  margin: 0 0 14px;
+  color: #f5f6fa;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.credential-card p {
+  color: #a8afbf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.credential-meta {
+  margin: 12px 0 20px;
+  font-size: 12px;
+  color: #929bad;
+}
+
+.credential-link {
+  display: inline-flex;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #aebaff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.credential-link:hover {
+  text-decoration: underline;
+}
+
+.credential-details {
+  width: 100%;
+  margin: 8px 0 16px;
+  color: #c9ceda;
+  font-size: 13px;
+}
+
+.credential-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.credential-details ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.credential-details li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .credentials-section {
+    padding: 48px 18px;
+  }
+
+  .credential-card {
+    padding: 22px;
+  }
+}

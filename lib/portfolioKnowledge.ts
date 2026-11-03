@@ -4,6 +4,7 @@ import { skillsKnowledge } from "@/data/anirudh/skills";
 import { productsKnowledge } from "@/data/anirudh/products";
 import { researchKnowledge } from "@/data/anirudh/research";
 import { experienceKnowledge } from "@/data/anirudh/experience";
+import { certificationsKnowledge } from "@/data/anirudh/certifications";
 
 export const knowledgeSections = {
   profile: profileKnowledge,
@@ -12,6 +13,7 @@ export const knowledgeSections = {
   products: productsKnowledge,
   research: researchKnowledge,
   experience: experienceKnowledge,
+  certifications: certificationsKnowledge,
 };
 
 export type KnowledgeSection =
@@ -124,6 +126,18 @@ const keywordGroups: Record<
     "founder",
     "background",
   ],
+  certifications: [
+  "certificate",
+  "certificates",
+  "certification",
+  "certifications",
+  "coursera",
+  "google ai",
+  "professional certificate",
+  "credential",
+  "credentials",
+  "courses completed",
+],
 };
 
 export function getRelevantKnowledge(
