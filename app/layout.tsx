@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aiwithak.info"),
 
   title: {
-    default: "AIWITHAK | Anirudh Kolanupaka",
+    default: "Anirudh Kolanupaka | AI Engineer",
     template: "%s | AIWITHAK",
   },
 
   description:
-    "Portfolio of Anirudh Kolanupaka, an AI Engineer and Founding Engineer specializing in Generative AI, RAG, agentic systems, Responsible AI, LLM evaluation, and trustworthy AI applications.",
+    "Anirudh Kolanupaka builds Python and FastAPI retrieval systems, evaluates LLM answers, and develops AI product APIs in TypeScript.",
 
   keywords: [
     "Anirudh Kolanupaka",
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://aiwithak.info",
     siteName: "AIWITHAK",
-    title: "AIWITHAK | Anirudh Kolanupaka",
+    title: "Anirudh Kolanupaka | AI Engineer",
     description:
-      "AI Engineer and Founding Engineer building Generative AI, RAG, agentic workflows, Responsible AI, and trustworthy AI systems.",
+      "AI engineering portfolio: course-grounded retrieval, LLM evaluation, and TypeScript APIs.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "AIWITHAK | Anirudh Kolanupaka",
+    title: "Anirudh Kolanupaka | AI Engineer",
     description:
-      "AI Engineer and Founding Engineer building Generative AI, RAG, agentic workflows, Responsible AI, and trustworthy AI systems.",
+      "AI engineering portfolio: course-grounded retrieval, LLM evaluation, and TypeScript APIs.",
   },
 
   robots: {

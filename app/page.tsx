@@ -407,9 +407,7 @@ export default function Home() {
           </a>
 
           <div className="nav-links">
-            <a href="#about">
-              About
-            </a>
+            <a href="#selected-work">Selected work</a>
 
             <a href="#education">
               Education
@@ -417,14 +415,6 @@ export default function Home() {
 
             <a href="#products">
               AI Products
-            </a>
-
-            <a href="#caffeinated-professor">
-              Caffeinated Professor
-            </a>
-
-            <a href="#wepos">
-              WePOS
             </a>
 
             <a href="#research">
@@ -459,75 +449,86 @@ export default function Home() {
           <div className="eyebrow">
             <Sparkles size={15} />
 
-            AI Engineer · Founder · Researcher
+            AI Engineer · Python, FastAPI & TypeScript
           </div>
 
           <h1>
-            Building AI that is{" "}
-            <span>
-              intelligent, trustworthy,
-              and human-centered.
-            </span>
+            I build AI systems <span>you can check.</span>
           </h1>
 
           <p className="hero-copy">
-            I&apos;m Anirudh Kolanupaka,
-            an AI engineer and founding
-            engineer working across
-            generative AI, agentic systems,
-            RAG, LLM evaluation,
-            educational technology,
-            and Responsible AI.
+            I&apos;m Anirudh Kolanupaka. I build retrieval systems that cite their
+            sources, evaluate where LLM answers fail, and develop the APIs that
+            put those workflows into products.
           </p>
 
           <div className="hero-actions">
-            <a
-              className="button primary"
-              href="#products"
-            >
-              Explore my products
-              <ArrowRight size={18} />
+            <a className="button primary" href="#selected-work">
+              See selected work <ArrowRight size={18} aria-hidden="true" />
             </a>
-
-            <a
-              className="button secondary"
-              href="#research"
-            >
-              View research
-              <BookOpen size={18} />
+            <a className="button secondary" href="#contact">
+              Get in touch <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
 
-          <div className="hero-stats">
+          <div className="hero-stats" aria-label="Selected project evidence">
             <div>
-              <strong>
-                AI Engineering
-              </strong>
-
-              <span>
-                LLMs · Agents · RAG · APIs
-              </span>
+              <strong>52 queries</strong>
+              <span>Team evaluation for a course-grounded assistant</span>
             </div>
-
             <div>
-              <strong>
-                Product Building
-              </strong>
-
-              <span>
-                Education · Ethics · Career AI
-              </span>
+              <strong>9 API routes</strong>
+              <span>Built for a TypeScript AI prototype</span>
             </div>
-
             <div>
-              <strong>
-                Research Focus
-              </strong>
-
-              <span>
-                Responsible and educational AI
-              </span>
+              <strong>1 published chapter</strong>
+              <span>Co-authored research on educational AI</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section muted" id="selected-work" aria-labelledby="selected-work-heading">
+        <div className="container">
+          <p className="kicker">Selected work</p>
+          <h2 id="selected-work-heading" className="section-title">
+            What I built and how I tested it
+          </h2>
+          <div className="skills-grid selected-work-grid">
+            <article className="skill-card">
+              <BookOpen aria-hidden="true" />
+              <h3>Caffeinated Professor</h3>
+              <p>
+                I helped build a Python and FastAPI assistant that retrieves course
+                material and cites timestamps. Our team tested 52 queries across
+                five categories, checking retrieval quality, grounding, correctness,
+                and clarity.
+              </p>
+              <a className="work-link" href="#caffeinated-professor">
+                Read the case study <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </article>
+            <article className="skill-card">
+              <Code2 aria-hidden="true" />
+              <h3>PersonaTwin</h3>
+              <p>
+                I built nine TypeScript API routes for an AI prototype, keeping five
+                local operations separate from four Gemini-assisted features with
+                structured responses.
+              </p>
+            </article>
+            <article className="skill-card">
+              <BriefcaseBusiness aria-hidden="true" />
+              <h3>WePOS</h3>
+              <p>
+                I managed a graduate team building a restaurant point-of-sale
+                system, coordinating sprint delivery and testing across AWS dev
+                and QA environments with Jenkins CI/CD.
+              </p>
+              <a className="work-link" href="#wepos">
+                Read the case study <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -1830,91 +1831,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PUBLICATIONS */}
-
-      <section
-        className="section"
-        id="publications"
-      >
+      <section className="section" id="publications">
         <div className="container publication-wrap">
           <div>
-            <p className="kicker">
-              Research output
-            </p>
-
-            <h2>
-              Work at the intersection of
-              technology, ethics, and education.
-            </h2>
+            <p className="kicker">Publications</p>
+            <h2>Research on responsible educational AI</h2>
           </div>
 
           <div className="publication-list">
+            {credentials.publications.map((paper) => (
+              <article key={paper.id}>
+                <div>
+                  <span>{paper.type} · {paper.publisher} · {paper.year}</span>
+                  <h3>{paper.title}</h3>
+                  <p>
+                    Co-authored chapter in <em>Design Thinking and Artificial
+                    Intelligence: Redefining Pedagogy for the Digital Age</em>.
+                    We examine what happens when an AI assistant is designed to
+                    reflect a specific professor&apos;s teaching style.
+                  </p>
+                  <a className="work-link" href="https://jamesbrusseau.net/pdf/DISC-0037.pdf">
+                    Read the chapter <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  {" · "}
+                  <a className="work-link" href={paper.link}>Book DOI</a>
+                </div>
+              </article>
+            ))}
             <article>
               <div>
-                <span>
-                  Research manuscript · In
-                  progress
-                </span>
-
-                <h3>
-                  Human-Centered AI: A Framework
-                  for Normalizing Ethical AI Use
-                  in Daily Life
-                </h3>
-
+                <span>Research manuscript · In progress</span>
+                <h3>Human-Centered AI: A Framework for Normalizing Ethical AI Use in Daily Life</h3>
                 <p>
-                  Proposing a practical framework
-                  for integrating ethical AI into
-                  everyday life through
-                  human-centered design,
-                  transparency, accountability,
-                  trust, autonomy, fairness, and
-                  responsible human-AI
-                  collaboration.
-                </p>
-              </div>
-            </article>
-
-            <article>
-              <div>
-                <span>
-                  Forthcoming research
-                  manuscript
-                </span>
-
-                <h3>
-                  Ethics and Technology of the
-                  Mimetic AI Professor
-                </h3>
-
-                <p>
-                  Examining the design,
-                  educational value, risks, and
-                  ethical implications of an AI
-                  system that reproduces aspects
-                  of a professor&apos;s
-                  pedagogical identity.
-                </p>
-              </div>
-            </article>
-
-            <article>
-              <div>
-                <span>
-                  Forthcoming book chapter
-                </span>
-
-                <h3>
-                  Design Thinking and Artificial
-                  Intelligence: Redefining
-                  Pedagogy for the Digital Age
-                </h3>
-
-                <p>
-                  Contributing to research on AI,
-                  design thinking, learning,
-                  human-centered innovation, and
-                  the future of education.
+                  A practical framework for bringing transparency, autonomy,
+                  and accountability to everyday uses of AI.
                 </p>
               </div>
             </article>
@@ -1992,6 +1942,73 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        id="certifications"
+        className="credentials-section"
+      >
+        <div className="credentials-container">
+          <div className="credentials-heading">
+            <span className="credentials-eyebrow">
+              PROFESSIONAL DEVELOPMENT
+            </span>
+            <h2>Certifications</h2>
+            <p>
+              Verified professional learning in AI,
+              research, application development,
+              and responsible AI practices.
+            </p>
+          </div>
+
+          <div className="credentials-grid">
+            {credentials.certifications.map((cert) => (
+              <article
+                className="credential-card"
+                key={cert.id}
+              >
+                <span className="credential-tag">
+                  Professional Certificate
+                </span>
+
+                <h3>{cert.title}</h3>
+
+                <div className="credential-meta">
+                  {cert.issuer} · {cert.platform} · {cert.date}
+                </div>
+
+                <p>
+                  Completed an eight-course program
+                  covering practical AI applications,
+                  research, data analysis, coding,
+                  and deployment.
+                </p>
+
+                <details className="credential-details">
+                  <summary>
+                    View all {cert.courses.length} courses
+                  </summary>
+
+                  <ul>
+                    {cert.courses.map((course) => (
+                      <li key={course}>{course}</li>
+                    ))}
+                  </ul>
+                </details>
+
+                <a
+                  href={cert.verification}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="credential-link"
+                >
+                  Verify Certificate
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <footer>
         <div className="container footer-inner">
           <span>
@@ -2004,122 +2021,6 @@ export default function Home() {
             Responsible AI
           </span>
         </div>
-        <section
-  id="publications"
-  className="credentials-section"
->
-  <div className="credentials-container">
-    <div className="credentials-heading">
-      <span className="credentials-eyebrow">
-        RESEARCH & PUBLICATIONS
-      </span>
-      <h2>Published Research</h2>
-      <p>
-        Exploring the intersection of artificial
-        intelligence, human-centered design,
-        and responsible technology.
-      </p>
-    </div>
-
-    <div className="credentials-grid">
-      {credentials.publications.map((paper) => (
-        <article
-          className="credential-card"
-          key={paper.id}
-        >
-          <span className="credential-tag">
-            {paper.type}
-          </span>
-
-          <h3>{paper.title}</h3>
-
-          <p>{paper.description}</p>
-
-          <div className="credential-meta">
-            {paper.publisher} · {paper.year}
-          </div>
-
-          <a
-            href={paper.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="credential-link"
-          >
-            View Publisher / Book
-            <span aria-hidden="true"> ↗</span>
-          </a>
-        </article>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section
-  id="certifications"
-  className="credentials-section"
->
-  <div className="credentials-container">
-    <div className="credentials-heading">
-      <span className="credentials-eyebrow">
-        PROFESSIONAL DEVELOPMENT
-      </span>
-      <h2>Certifications</h2>
-      <p>
-        Verified professional learning in AI,
-        research, application development,
-        and responsible AI practices.
-      </p>
-    </div>
-
-    <div className="credentials-grid">
-      {credentials.certifications.map((cert) => (
-        <article
-          className="credential-card"
-          key={cert.id}
-        >
-          <span className="credential-tag">
-            Professional Certificate
-          </span>
-
-          <h3>{cert.title}</h3>
-
-          <div className="credential-meta">
-            {cert.issuer} · {cert.platform} · {cert.date}
-          </div>
-
-          <p>
-            Completed an eight-course program
-            covering practical AI applications,
-            research, data analysis, coding,
-            and deployment.
-          </p>
-
-          <details className="credential-details">
-            <summary>
-              View all {cert.courses.length} courses
-            </summary>
-
-            <ul>
-              {cert.courses.map((course) => (
-                <li key={course}>{course}</li>
-              ))}
-            </ul>
-          </details>
-
-          <a
-            href={cert.verification}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="credential-link"
-          >
-            Verify Certificate
-            <span aria-hidden="true"> ↗</span>
-          </a>
-        </article>
-      ))}
-    </div>
-  </div>
-</section>
       </footer>
       <PortfolioChat />
     </main>

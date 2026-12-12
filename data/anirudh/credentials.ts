@@ -25,9 +25,9 @@ export const credentials = {
     {
       id: "mimetic-ai-professor",
       title: "Ethics and Technology of the Mimetic AI Professor",
-      type: "Co-authored Research",
+      type: "Published book chapter",
       year: "2026",
-      publisher: "Taylor & Francis",
+      publisher: "CRC Press",
       description:
         "Research examining the technical and ethical foundations of mimetic AI professors, including autonomy, dignity, privacy, fairness, equity, social wellbeing, explainability, and performance.",
       link: "https://doi.org/10.1201/9781003785538",
