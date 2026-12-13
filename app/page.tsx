@@ -29,6 +29,7 @@ import {
 
 import PortfolioChat from "@/components/PortfolioChat";
 import { credentials } from "@/data/anirudh/credentials";
+import { additionalProjects, additionalTraining, researchManuscripts } from "@/data/anirudh/portfolioExtras";
 
 const featuredChapter = credentials.publications[0];
 
@@ -423,9 +424,8 @@ export default function Home() {
               Research
             </a>
 
-            <a href="#publications">
-              Publications
-            </a>
+            <a href="#publications">Publications</a>
+            <a href="#certifications">Credentials</a>
           </div>
 
           <a
@@ -542,6 +542,7 @@ export default function Home() {
               <a className="work-link" href="#personatwin">
                 See the API design <ArrowRight size={16} aria-hidden="true" />
               </a>
+              <a className="extra-source" href="https://github.com/AnirudhK710/PersonaTwin">PersonaTwin source on GitHub</a>
             </article>
             <article className="skill-card">
               <BriefcaseBusiness aria-hidden="true" />
@@ -555,7 +556,29 @@ export default function Home() {
               <a className="work-link" href="#wepos">
                 See how the team delivered <ArrowRight size={16} aria-hidden="true" />
               </a>
+              <a className="extra-source" href="https://github.com/AnirudhK710/WePos">WePOS source on GitHub</a>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section extra-section" id="engineering-lab" aria-labelledby="engineering-lab-heading">
+        <div className="container">
+          <p className="kicker">More on GitHub</p>
+          <h2 className="section-title" id="engineering-lab-heading">Engineering lab</h2>
+          <p className="extra-intro">Two prototypes you can explore in code.</p>
+          <div className="extra-grid">
+            {additionalProjects.map((project) => (
+              <article className="extra-card" key={project.id}>
+                <p className="extra-label">{project.stage}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <p className="extra-stack">{project.stack}</p>
+                <a className="work-link" href={project.href} aria-label={`View ${project.title} source on GitHub`}>
+                  View source <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -1911,16 +1934,24 @@ export default function Home() {
                 </div>
               </article>
             ))}
-            <article>
-              <div>
-                <span>Research manuscript · In progress</span>
-                <h3>Human-Centered AI: A Framework for Normalizing Ethical AI Use in Daily Life</h3>
-                <p>
-                  A practical framework for bringing transparency, autonomy,
-                  and accountability to everyday uses of AI.
-                </p>
-              </div>
-            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section className="section extra-section" id="manuscripts" aria-labelledby="manuscripts-heading">
+        <div className="container">
+          <p className="kicker">Research in progress</p>
+          <h2 className="section-title" id="manuscripts-heading">Working manuscripts</h2>
+          <p className="extra-intro">Unpublished work, listed separately from the CRC Press chapter.</p>
+          <div className="extra-grid">
+            {researchManuscripts.map((paper) => (
+              <article className="extra-card" key={paper.id}>
+                <p className="extra-label">{paper.role}</p>
+                <h3>{paper.title}</h3>
+                <p>{paper.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -2004,12 +2035,8 @@ export default function Home() {
             <span className="credentials-eyebrow">
               PROFESSIONAL DEVELOPMENT
             </span>
-            <h2>Certifications</h2>
-            <p>
-              Verified professional learning in AI,
-              research, application development,
-              and responsible AI practices.
-            </p>
+            <h2>Certifications &amp; training</h2>
+            <p>Professional certification and additional coursework in generative and responsible AI.</p>
           </div>
 
           <div className="credentials-grid">
@@ -2058,6 +2085,18 @@ export default function Home() {
                 </a>
               </article>
             ))}
+          </div>
+          <div className="additional-training">
+            <h3>Additional AI training</h3>
+            <ul className="extra-grid training-list">
+              {additionalTraining.map((course) => (
+                <li className="extra-card" key={course.issuer}>
+                  <p className="extra-label">{course.issuer}</p>
+                  <h4>{course.title}</h4>
+                  <p>{course.area}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
