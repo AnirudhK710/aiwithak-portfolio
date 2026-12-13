@@ -30,6 +30,9 @@ export const credentials = {
       publisher: "CRC Press",
       description:
         "Research examining the technical and ethical foundations of mimetic AI professors, including autonomy, dignity, privacy, fairness, equity, social wellbeing, explainability, and performance.",
+      bookTitle: "Design Thinking and Artificial Intelligence: Redefining Pedagogy for the Digital Age",
+      authors: ["James Brusseau", "Sara Falcone", "Anirudh Kolanupaka", "Thilak Narasimhamurthy", "Nidhi Pandya"],
+      pdf: "https://jamesbrusseau.net/pdf/DISC-0037.pdf",
       link: "https://doi.org/10.1201/9781003785538",
     },
   ],

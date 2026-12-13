@@ -30,6 +30,8 @@ import {
 import PortfolioChat from "@/components/PortfolioChat";
 import { credentials } from "@/data/anirudh/credentials";
 
+const featuredChapter = credentials.publications[0];
+
 const ETHICLENS_LIVE_URL = "https://ethiclens.ai.studio";
 
 
@@ -466,8 +468,8 @@ export default function Home() {
             <a className="button primary" href="#selected-work">
               See selected work <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a className="button secondary" href="#contact">
-              Get in touch <ArrowUpRight size={18} aria-hidden="true" />
+            <a className="button secondary" href="#published-chapter">
+              Latest publication <BookOpen size={18} aria-hidden="true" />
             </a>
           </div>
 
@@ -481,9 +483,28 @@ export default function Home() {
               <span>Built for a TypeScript AI prototype</span>
             </div>
             <div>
-              <strong>1 published chapter</strong>
+              <strong>CRC Press chapter</strong>
               <span>Co-authored research on educational AI</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container publication-feature" id="published-chapter" aria-labelledby="published-chapter-title">
+        <BookOpen className="publication-feature-icon" size={26} aria-hidden="true" />
+        <div>
+          <p className="kicker">Latest publication · {featuredChapter.publisher} · {featuredChapter.year}</p>
+          <h2 id="published-chapter-title">{featuredChapter.title}</h2>
+          <p>
+            I co-authored a chapter on how an AI teaching assistant can reflect
+            a specific professor’s teaching style while respecting student
+            autonomy and privacy.
+          </p>
+          <div className="publication-feature-links">
+            <a className="work-link" href={featuredChapter.pdf}>
+              Read the chapter (PDF) <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a className="work-link" href="#publications">Publication details</a>
           </div>
         </div>
       </section>
@@ -492,43 +513,69 @@ export default function Home() {
         <div className="container">
           <p className="kicker">Selected work</p>
           <h2 id="selected-work-heading" className="section-title">
-            What I built and how I tested it
+            Three projects, three different engineering problems
           </h2>
           <div className="skills-grid selected-work-grid">
             <article className="skill-card">
               <BookOpen aria-hidden="true" />
               <h3>Caffeinated Professor</h3>
+              <p className="work-role">Retrieval and evaluation · Python / FastAPI</p>
               <p>
-                I helped build a Python and FastAPI assistant that retrieves course
+                I helped build an assistant that retrieves course
                 material and cites timestamps. Our team tested 52 queries across
                 five categories, checking retrieval quality, grounding, correctness,
                 and clarity.
               </p>
               <a className="work-link" href="#caffeinated-professor">
-                Read the case study <ArrowRight size={16} aria-hidden="true" />
+                See the retrieval pipeline <ArrowRight size={16} aria-hidden="true" />
               </a>
             </article>
             <article className="skill-card">
               <Code2 aria-hidden="true" />
               <h3>PersonaTwin</h3>
+              <p className="work-role">API engineering · TypeScript / Gemini</p>
               <p>
                 I built nine TypeScript API routes for an AI prototype, keeping five
                 local operations separate from four Gemini-assisted features with
                 structured responses.
               </p>
+              <a className="work-link" href="#personatwin">
+                See the API design <ArrowRight size={16} aria-hidden="true" />
+              </a>
             </article>
             <article className="skill-card">
               <BriefcaseBusiness aria-hidden="true" />
               <h3>WePOS</h3>
+              <p className="work-role">Project management · AWS / Jenkins</p>
               <p>
                 I managed a graduate team building a restaurant point-of-sale
                 system, coordinating sprint delivery and testing across AWS dev
                 and QA environments with Jenkins CI/CD.
               </p>
               <a className="work-link" href="#wepos">
-                Read the case study <ArrowRight size={16} aria-hidden="true" />
+                See how the team delivered <ArrowRight size={16} aria-hidden="true" />
               </a>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="personatwin" aria-labelledby="personatwin-heading">
+        <div className="container split">
+          <div>
+            <p className="kicker">Engineering case study · Prototype</p>
+            <h2 id="personatwin-heading">PersonaTwin: when should a route call a model?</h2>
+          </div>
+          <div className="about-copy">
+            <p>
+              I built nine TypeScript routes for the prototype. Five handle
+              local voice-engine operations. Four run Gemini-assisted features.
+            </p>
+            <p>
+              The split keeps model calls out of operations that can run locally.
+              Structured responses make the boundary clear to the frontend and
+              let each path be debugged separately.
+            </p>
           </div>
         </div>
       </section>
@@ -1845,16 +1892,22 @@ export default function Home() {
                   <span>{paper.type} · {paper.publisher} · {paper.year}</span>
                   <h3>{paper.title}</h3>
                   <p>
-                    Co-authored chapter in <em>Design Thinking and Artificial
-                    Intelligence: Redefining Pedagogy for the Digital Age</em>.
-                    We examine what happens when an AI assistant is designed to
-                    reflect a specific professor&apos;s teaching style.
+                    Chapter in <em>{paper.bookTitle}</em>, edited by Myint Swe Khine.
                   </p>
-                  <a className="work-link" href="https://jamesbrusseau.net/pdf/DISC-0037.pdf">
-                    Read the chapter <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                  {" · "}
-                  <a className="work-link" href={paper.link}>Book DOI</a>
+                  <p className="publication-byline">{paper.authors.join(", ")}</p>
+                  <p>
+                    We propose an eight-part ethics framework covering autonomy,
+                    dignity, privacy, fairness, equity, social well-being,
+                    explainability, and performance.
+                  </p>
+                  <div className="publication-feature-links">
+                    <a className="work-link" href={paper.pdf}>
+                      Read author’s PDF <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                    <a className="work-link" href={paper.link}>
+                      View the book (DOI) <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

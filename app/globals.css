@@ -2324,3 +2324,79 @@ footer {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+
+#published-chapter,
+#personatwin,
+#selected-work,
+#publications {
+  scroll-margin-top: 90px;
+}
+
+.publication-feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.9rem, 3vw, 1.65rem);
+  padding: clamp(1.15rem, 3vw, 2.1rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.publication-feature-icon {
+  color: var(--accent);
+}
+
+.publication-feature .kicker {
+  margin: 0 0 0.5rem;
+}
+
+.publication-feature h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  line-height: 1.22;
+  margin: 0 0 0.4rem;
+}
+
+.publication-feature p:not(.kicker) {
+  max-width: 69ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.publication-feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+}
+
+.selected-work-grid .skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.selected-work-grid .skill-card .work-role {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.selected-work-grid .skill-card .work-link {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.publication-byline {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 450px) {
+  .publication-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
