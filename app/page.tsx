@@ -455,13 +455,13 @@ export default function Home() {
           </div>
 
           <h1>
-            I build AI systems <span>you can check.</span>
+            I build AI that <span>cites its sources.</span>
           </h1>
 
           <p className="hero-copy">
-            I&apos;m Anirudh Kolanupaka. I build retrieval systems that cite their
-            sources, evaluate where LLM answers fail, and develop the APIs that
-            put those workflows into products.
+            I&apos;m Anirudh Kolanupaka. I build retrieval pipelines in Python,
+            test where LLM answers go wrong, and develop the APIs that put
+            those workflows into products.
           </p>
 
           <div className="hero-actions">

@@ -1,241 +1,150 @@
 "use client";
 
-import {
-  Bot,
-  MessageCircle,
-  Send,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Send, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import {
-  FormEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import type { PortfolioTopic } from "@/lib/portfolioAnswers";
+import PortfolioAvatar from "./PortfolioAvatar";
 
-type Message = {
-  role: "user" | "assistant";
-  content: string;
-};
+type Message = { role: "user" | "assistant"; content: string };
 
 const starters = [
   "What has Anirudh built?",
-  "Tell me about EthicLens",
-  "What are his AI skills?",
-  "Tell me about his research",
+  "How did his team evaluate Caffeinated Professor?",
+  "Tell me about the published book chapter",
+  "How can I contact Anirudh?",
 ];
+
+const intro: Message = {
+  role: "assistant",
+  content: "Hi, I’m the AIWITHAK portfolio guide. Ask me what Anirudh built, how he tested it, or where to read his latest research.",
+};
 
 export default function PortfolioChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content:
-        "Hi, I'm Anirudh's AI portfolio assistant. I can answer questions about his AI engineering work, projects, research, education, Responsible AI expertise, and professional background.",
-    },
-  ]);
-
-  const messagesEndRef =
-    useRef<HTMLDivElement | null>(null);
+  const [messages, setMessages] = useState<Message[]>([intro]);
+  const topic = useRef<PortfolioTopic | null>(null);
+  const inFlight = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const questionBox = useRef<HTMLInputElement>(null);
+  const history = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-    });
-  }, [messages, loading]);
+    if (open) closeButton.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    const log = history.current;
+    if (log && messages.length > 1) log.scrollTop = log.scrollHeight;
+  }, [messages, loading, open]);
+
+  function close(restoreFocus = true) {
+    setOpen(false);
+    if (restoreFocus) trigger.current?.focus({ preventScroll: true });
+  }
 
   async function askQuestion(question: string) {
-    const cleanQuestion = question.trim();
-
-    if (!cleanQuestion || loading) {
-      return;
-    }
-
-    const userMessage: Message = {
-      role: "user",
-      content: cleanQuestion,
-    };
-
-    setMessages((current) => [
-      ...current,
-      userMessage,
-    ]);
-
-    setInput("");
+    const message = question.trim();
+    if (!message || inFlight.current) return;
+    inFlight.current = true;
     setLoading(true);
-
+    setInput("");
+    setMessages((current) => [...current, { role: "user", content: message }]);
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: cleanQuestion,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, topic: topic.current }),
+        signal: AbortSignal.timeout(8000),
       });
-
       const data = await response.json();
-
-      const assistantMessage: Message = {
-        role: "assistant",
-        content:
-          data.answer ||
-          data.error ||
-          "I couldn't answer that right now.",
-      };
-
-      setMessages((current) => [
-        ...current,
-        assistantMessage,
-      ]);
+      if (response.ok && typeof data.topic === "string") topic.current = data.topic;
+      const content = data.answer || data.error;
+      if (typeof content !== "string") throw new Error("Missing answer");
+      setMessages((current) => [...current, { role: "assistant", content }]);
     } catch {
-      setMessages((current) => [
-        ...current,
-        {
-          role: "assistant",
-          content:
-            "The portfolio assistant is temporarily unavailable. Please try again.",
-        },
-      ]);
+      setMessages((current) => [...current, {
+        role: "assistant",
+        content: "I couldn’t reach the guide just now. You can still [browse Anirudh’s projects](#selected-work) or [contact him](#contact).",
+      }]);
     } finally {
+      inFlight.current = false;
       setLoading(false);
     }
   }
 
-  function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    askQuestion(input);
+    void askQuestion(input);
   }
 
   return (
     <>
-      <button
-        type="button"
-        className="portfolio-chat-trigger"
-        onClick={() =>
-          setOpen((current) => !current)
-        }
-        aria-label="Ask about Anirudh"
-      >
-        {open ? (
-          <X size={20} />
-        ) : (
-          <MessageCircle size={20} />
-        )}
-
-        <span>Ask About Anirudh</span>
+      <button ref={trigger} type="button" className="portfolio-chat-trigger ak-chat-trigger"
+        aria-label={open ? "Close portfolio chat" : "Chat about Anirudh"}
+        aria-expanded={open} aria-controls={open ? "portfolio-chat" : undefined}
+        onClick={() => open ? close() : setOpen(true)}>
+        <PortfolioAvatar />
+        <span className="ak-chat-label">{open ? "Close chat" : "Chat about Anirudh"}</span>
+        {open && <X size={16} aria-hidden="true" />}
       </button>
 
       {open && (
-        <aside className="portfolio-chat">
+        <aside id="portfolio-chat" role="dialog" aria-labelledby="portfolio-chat-title"
+          className="portfolio-chat" onKeyDown={(event) => {
+            if (event.key === "Escape") { event.stopPropagation(); close(); }
+          }}>
           <div className="portfolio-chat-header">
-            <div className="portfolio-chat-avatar">
-              <Bot size={22} />
-            </div>
-
+            <div className="portfolio-chat-avatar"><PortfolioAvatar /></div>
             <div>
-              <strong>Anirudh AI</strong>
-              <span>Portfolio Assistant</span>
+              <strong id="portfolio-chat-title">AIWITHAK Portfolio Guide</strong>
+              <span>About Anirudh, not a live chat with him</span>
             </div>
-
-            <button
-              type="button"
-              className="portfolio-chat-close"
-              onClick={() => setOpen(false)}
-              aria-label="Close chatbot"
-            >
-              <X size={18} />
+            <button ref={closeButton} type="button" className="portfolio-chat-close"
+              onClick={() => close()} aria-label="Close chatbot">
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="portfolio-chat-scope">
-            <Sparkles size={14} />
-
-            <span>
-              Ask about Anirudh's work, AI
-              projects, research, education,
-              or skills.
-            </span>
-          </div>
-
-          <div className="portfolio-chat-messages">
+          <div ref={history} className="portfolio-chat-messages" role="log"
+            aria-label="Chat messages" aria-live="polite">
             {messages.map((message, index) => (
-  <div
-    key={`${message.role}-${index}`}
-    className={`chat-message chat-message-${message.role}`}
-  >
-    {message.role === "assistant" ? (
-      <ReactMarkdown>
-        {message.content}
-      </ReactMarkdown>
-    ) : (
-      message.content
-    )}
-  </div>
-))}
-
-            {loading && (
-              <div className="chat-message chat-message-assistant chat-loading">
-                <span />
-                <span />
-                <span />
+              <div key={index} className={`chat-message chat-message-${message.role}`}>
+                {message.role === "assistant" ? (
+                  <ReactMarkdown components={{
+                    a: ({ href, children }) => <a href={href} onClick={() => {
+                      if (href?.startsWith("#")) close(false);
+                    }}>{children}</a>,
+                  }}>{message.content}</ReactMarkdown>
+                ) : message.content}
               </div>
-            )}
-
-            <div ref={messagesEndRef} />
+            ))}
+            {loading && <div className="chat-message chat-message-assistant" role="status">Finding an answer…</div>}
           </div>
 
           {messages.length === 1 && (
-            <div className="chat-starters">
+            <div className="chat-starters" aria-label="Suggest a question">
               {starters.map((starter) => (
-                <button
-                  type="button"
-                  key={starter}
-                  onClick={() =>
-                    askQuestion(starter)
-                  }
-                >
-                  {starter}
-                </button>
+                <button type="button" key={starter} onClick={() => {
+                  questionBox.current?.focus({ preventScroll: true });
+                  void askQuestion(starter);
+                }}>{starter}</button>
               ))}
             </div>
           )}
 
-          <form
-            className="portfolio-chat-form"
-            onSubmit={handleSubmit}
-          >
-            <input
-              value={input}
-              onChange={(event) =>
-                setInput(event.target.value)
-              }
-              maxLength={600}
-              placeholder="Ask about Anirudh..."
-              aria-label="Ask about Anirudh"
-            />
-
-            <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              aria-label="Send question"
-            >
-              <Send size={18} />
+          <form className="portfolio-chat-form" onSubmit={handleSubmit}>
+            <input ref={questionBox} value={input} onChange={(event) => setInput(event.target.value)}
+              maxLength={600} placeholder="Ask about Anirudh…" aria-label="Your question" />
+            <button type="submit" disabled={loading || !input.trim()} aria-label="Send question">
+              <Send size={18} aria-hidden="true" />
             </button>
           </form>
 
-          <div className="portfolio-chat-footer">
-            Answers are limited to Anirudh's
-            approved portfolio knowledge.
-          </div>
+          <div className="portfolio-chat-footer">Answers from the public portfolio. <a href="#contact" onClick={() => close(false)}>Contact Anirudh</a></div>
         </aside>
       )}
     </>

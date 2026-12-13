@@ -2400,3 +2400,97 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A small illustrated avatar, not a distracting full-screen character. */
+.ak-chat-trigger {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 4px 12px 4px 4px;
+  background: #102331;
+  color: #eafff9;
+  gap: 8px;
+}
+
+.ak-chat-trigger:focus-visible,
+.portfolio-chat button:focus-visible,
+.portfolio-chat a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ak-chat-trigger .ak-avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  transform-origin: center;
+  transition: transform 200ms ease;
+}
+
+.ak-chat-trigger:hover .ak-avatar,
+.ak-chat-trigger:focus-visible .ak-avatar {
+  transform: perspective(180px) rotateY(-13deg) translateY(-2px);
+}
+
+.ak-chat-trigger .ak-avatar-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ak-blink 6s ease-in-out infinite;
+}
+
+@keyframes ak-blink {
+  0%, 44%, 49%, 100% { transform: scaleY(1); }
+  46%, 47% { transform: scaleY(0.16); }
+}
+
+.portfolio-chat {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 62px);
+  width: min(410px, calc(100vw - 36px));
+  max-height: min(620px, calc(100dvh - 104px));
+}
+
+.portfolio-chat-avatar {
+  border: 0;
+  background: transparent;
+}
+
+.portfolio-chat-avatar .ak-avatar {
+  width: 42px;
+  height: 42px;
+}
+
+.portfolio-chat-messages {
+  min-height: 0;
+  flex: 1 1 240px;
+  overscroll-behavior: contain;
+}
+
+.portfolio-chat-header,
+.portfolio-chat-form,
+.chat-starters,
+.portfolio-chat-footer {
+  flex-shrink: 0;
+}
+
+.chat-message a,
+.portfolio-chat-footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 420px) {
+  .ak-chat-trigger { padding-right: 9px; }
+  .ak-chat-label { max-width: 80px; font-size: 11px; line-height: 1.15; }
+  .portfolio-chat-form input { font-size: 16px; }
+}
+
+@media (max-height: 500px) {
+  .portfolio-chat-header { padding: 8px 12px; }
+  .chat-starters { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-chat-trigger .ak-avatar,
+  .ak-chat-trigger .ak-avatar-eyes { animation: none; transition: none; transform: none; }
+}
